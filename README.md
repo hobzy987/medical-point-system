@@ -3,6 +3,7 @@
 A desktop application for managing patient applications at medical points. Built with Electron.
 
 **Author:** Mohamad Houssein Hoballa
+
 **License:** MIT
 
 ---
