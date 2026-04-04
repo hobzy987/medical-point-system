@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Medical Point — Setup</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(160deg, #F5F0E8, #E8E0D4);
+    display: flex; align-items: center; justify-content: center;
+    height: 100vh; padding: 20px; color: #2C2418;
+    -webkit-app-region: drag;
+  }
+  .card {
+    background: #FDFBF7; border-radius: 20px; padding: 40px 36px;
+    box-shadow: 0 20px 60px rgba(27,67,50,0.12); max-width: 460px; width: 100%;
+    text-align: center; -webkit-app-region: no-drag;
+  }
+  .icon { width:64px; height:64px; border-radius:16px; background:#1B4332; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:30px; color:white; }
+  h1 { font-size:22px; font-weight:800; color:#1B4332; margin-bottom:4px; }
+  .ar-title { font-family:'Noto Kufi Arabic',sans-serif; font-size:18px; color:#2D6A4F; font-weight:600; margin-bottom:20px; }
+  .subtitle { font-size:13px; color:#8B7E6A; margin-bottom:24px; line-height:1.5; }
+  label { display:block; text-align:left; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#5C5347; margin-bottom:6px; }
+  label .ar { font-family:'Noto Kufi Arabic',sans-serif; text-transform:none; letter-spacing:0; float:right; font-weight:500; color:#8B7E6A; }
+  input {
+    width:100%; padding:12px 16px; border:1.5px solid #D4CCC0; border-radius:10px;
+    font-size:15px; font-family:'Outfit',sans-serif; background:#FDFBF7; color:#2C2418;
+    outline:none; transition:border-color 0.2s, box-shadow 0.2s; margin-bottom:16px;
+  }
+  input:focus { border-color:#2D6A4F; box-shadow:0 0 0 3px rgba(45,106,79,0.1); }
+  .btn {
+    width:100%; padding:14px; border:none; background:#1B4332; color:#F5F0E8;
+    border-radius:12px; font-size:16px; font-weight:700; cursor:pointer;
+    font-family:'Outfit',sans-serif; transition:background 0.2s; margin-top:8px;
+  }
+  .btn:hover { background:#2D6A4F; }
+  .btn:disabled { background:#D4CCC0; color:#A89E8E; cursor:not-allowed; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">+</div>
+    <h1>Medical Point Setup</h1>
+    <div class="ar-title">إعداد النقطة الطبية</div>
+    <div class="subtitle">
+      Welcome! Please enter your medical point name.<br>
+      This will appear on all patient slips and reports.
+    </div>
+
+    <label>Medical Point Name (English) <span class="ar">الاسم بالإنكليزية</span></label>
+    <input type="text" id="nameEn" placeholder="e.g. Tripoli Medical Center">
+
+    <label>Medical Point Name (Arabic) <span class="ar">اسم النقطة الطبية</span></label>
+    <input type="text" id="nameAr" placeholder="مثال: مركز طرابلس الطبي" dir="rtl" style="font-family:'Noto Kufi Arabic','Outfit',sans-serif;">
+
+    <button class="btn" id="startBtn" disabled onclick="complete()">
+      Start System — ابدأ ✓
+    </button>
+  </div>
+
+  <script>
+    const nameEn = document.getElementById('nameEn');
+    const nameAr = document.getElementById('nameAr');
+    const btn = document.getElementById('startBtn');
+
+    function checkValid() {
+      btn.disabled = !nameEn.value.trim();
+    }
+    nameEn.addEventListener('input', checkValid);
+    nameAr.addEventListener('input', checkValid);
+
+    function complete() {
+      if (!nameEn.value.trim()) return;
+      window.api.setupComplete({
+        name: nameEn.value.trim(),
+        nameAr: nameAr.value.trim() || nameEn.value.trim()
+      });
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !btn.disabled) complete();
+    });
+  </script>
+</body>
+</html>
