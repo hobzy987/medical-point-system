@@ -33,7 +33,7 @@ A desktop application for managing patient applications at medical points. Built
 ### Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/medical-point-system.git
+git clone https://github.com/hobzy987/medical-point-system.git
 cd medical-point-system
 npm install
 ```
