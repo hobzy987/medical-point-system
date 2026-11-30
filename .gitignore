@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build output (electron-builder)
+dist/
+
+# Backups written next to the source files by the in-app update
+src/*.bak
+
+# Logs
+npm-debug.log*
